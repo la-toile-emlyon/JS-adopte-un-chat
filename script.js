@@ -18,17 +18,19 @@ console.log(`il y a ${cats.length} chats à adopter`);
 
 const cardsContainer = document.querySelector('.cards');
 let adoptedCountContainer = document.getElementById('adopted-count');
-let adoptedCount = 0;
+let adoptedCount = 0;  
 
 
 
 function createCards(cat) {
-  let card = `<figure class="card">
+  let card = `<figure class="card ${cat.isAdopted ? "adopted" : ""}">
                 <img class="card-img" src="${cat.picture}" alt="${cat.name}">
                 <figcaption class="card-body">
                   <h2 class="card-title">${cat.name}</h2>
                   <p class="card-age">${cat.age} ans</p>
-                  <button class="card-button" data-id="btn-${cat.name}" ${cat.isAdopted ? "disabled" : ""}>Adopter</button>
+                  <button class="card-button" data-id="btn-${cat.name}">
+                    ${cat.isAdopted ? "Adopté" : "Adopter"}
+                  </button>
                 </figcaption>
               </figure>`
   cardsContainer.insertAdjacentHTML("beforeend", card);
@@ -38,7 +40,6 @@ function createCards(cat) {
   adoptBtn.addEventListener("click", function() {
   
     if (cat.isAdopted){
-      adoptedCount --;
       cat.isAdopted = false;
       adoptBtn.textContent = "Adopter";
       adoptBtn.closest(".card").classList.remove('adopted')
@@ -46,9 +47,9 @@ function createCards(cat) {
     } else if (!cat.isAdopted){
       cat.isAdopted = true;
       adoptBtn.textContent = "Adopté";
-      adoptedCount ++;
       adoptBtn.closest(".card").classList.add('adopted')
-    }        
+    }      
+    adoptedCount = cats.filter(c => c.isAdopted).length
     adoptedCountContainer.innerHTML = `${adoptedCount} chats adoptés`; 
   })
 }
